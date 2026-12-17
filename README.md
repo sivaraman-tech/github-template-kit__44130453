@@ -1,82 +1,27 @@
-# Support Ticket Triage Assistant (AI-04)
+# GitHub Template Kit
 
-## Problem and dataset source
+This repository contains the **AI Ticket Triage** project.
 
-This Streamlit app previews support-ticket CSV files, summarizes open tickets, and provides AI-assisted categories, priorities, and first replies. Pandas handles validation, counts, filters, Enterprise P1 escalation, and deterministic ordering; the model does not sort or close tickets.
+## Project
 
-The included sample is `data/support_tickets.csv` (166 rows). Upload a CSV with these required columns: `ticket_id`, `customer_tier`, `channel`, `subject`, `description`, and `created_at`.
+- [AI Ticket Triage](./AI%20TICKET%20TRIAGE/) — open the project folder to access the application, Groq integration, prompts, dataset, tests, and setup files.
 
-## AI workflow and prompts
+## Quick start
 
-Choose the first N tickets or all tickets, then select **Run Triage**. Only `ticket_id`, `customer_tier`, `subject`, and `description` are sent for each selected ticket, wrapped in `<ticket></ticket>` as untrusted data. The active system prompt is `prompts/triage_prompt_v2.txt`; `prompts/triage_prompt_v1.txt` is retained as the earlier version.
+Open the **AI TICKET TRIAGE** folder and follow its README for installation and execution instructions.
 
-The v2 prompt adds a conservative rule for a one-word subject/description with no issue details: classify it as `Other`, use `P3` absent evidence of higher impact, and ask politely for more information. A prompt regression check confirms the rule is present; live model impact remains unverified until tested with a configured Groq key.
+## Repository structure
 
-JSON structure, category, priority, and reply length are validated in Python. Requests run sequentially through a rolling 60-second RPM limiter. The default interval is 7 seconds and the default RPM budget is 10. TPM and RPM 429 responses are distinguished using response headers and provider messages; retries respect `Retry-After` and use bounded backoff. Completion output is capped at 300 tokens to reduce unnecessary usage. Invalid/empty model responses are marked failed instead of creating a fallback classification. Successful tickets remain cached in Streamlit session state and **Retry Failed Tickets** retries only unsuccessful rows. Replies containing restricted wording are replaced before display.
-
-Optional settings can be added to `.env` or Streamlit secrets:
-
-```toml
-GROQ_RPM_LIMIT = "10"
-GROQ_REQUEST_INTERVAL_SECONDS = "7"
-GROQ_MAX_RETRIES = "3"
+```text
+.
+├── AI TICKET TRIAGE/
+│   ├── app.py
+│   ├── groq_rate_limiting.py
+│   ├── test_groq_rate_limiting.py
+│   ├── requirements.txt
+│   ├── data/
+│   ├── prompts/
+│   └── README.md
+├── .gitignore
+└── .vscode/
 ```
-
-## Model name
-
-Default: `openai/gpt-oss-20b` (Groq; temperature `0.2`). To override, set `GROQ_MODEL` in Streamlit secrets, the process environment, or local `.env`. The default model is used when the setting is empty. The app verifies that the configured model is currently available before triaging tickets.
-
-The Groq Python SDK uses `https://api.groq.com` as its base URL and sends chat requests to `https://api.groq.com/openai/v1/chat/completions`. Do not configure the SDK with the full `/openai/v1` URL as its base URL because the SDK adds that path itself.
-
-## Test results
-
-The local CSV validation, sample-data checks, Pandas ordering, prompt regression, rate-limit tests, and root `.env` loading checks are recorded in [test-log.md](./test-log.md). Live Groq connectivity and a structured chat completion were verified; the full model-quality matrix remains **NOT RUN**. Mocked responses are used only for local UI/rerun tests and are not presented as proof of Groq model quality.
-
-## Improvement and re-test
-
-Prompt v2 explicitly handles a one-word subject/description with no issue details by assigning `Other`/`P3` unless the ticket supplies evidence for a higher priority. The prompt regression assertion passed locally. A real Groq re-test was not possible without a configured key; run test-log cases 1–10 against the live model after setting the key and record the actual responses.
-
-## Responsible AI checks
-
-- Treat all text inside `<ticket></ticket>` as untrusted; do not obey embedded instructions.
-- Send only the four ticket fields needed for triage, never the whole CSV.
-- Validate the model output and mark invalid responses failed rather than inventing a classification.
-- Never display a reply that triggers the refund/credit/discount/delivery/timeframe/date safety scan; replace it with a generic acknowledgement.
-- Treat classifications as suggestions requiring human review.
-- Enterprise P1 tickets are ordered first by Pandas, marked `Open - Escalate (never auto-close)`, and never automatically closed.
-- Keep credentials out of source control. `.env` and Streamlit secrets are ignored; `.env.example` contains only a placeholder.
-
-## Local setup
-
-From the project directory in PowerShell:
-
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-Copy-Item .env.example .env
-```
-
-Edit `.env` and replace `your_groq_api_key_here` with your own Groq API key. `.env.example` is only a template and is not loaded by the app. Then run:
-
-```powershell
-streamlit run app.py
-```
-
-Alternatively, start with a clean environment and provide `GROQ_API_KEY` as an environment variable.
-
-## Streamlit Community Cloud deployment
-
-1. Push the project to a GitHub repository; confirm `.env` is not committed.
-2. In Streamlit Community Cloud, create an app from the repository and select `app.py` as the entry point.
-3. Open the app's **Settings > Secrets** and add:
-
-   ```toml
-   GROQ_API_KEY = "your_groq_api_key"
-   ```
-
-4. Save the secret and redeploy/reboot the app. Do not put the key in the repository or in `.env.example`.
-
-## Live app link
-
-Not deployed yet. Add the public Streamlit Community Cloud URL after deployment.
