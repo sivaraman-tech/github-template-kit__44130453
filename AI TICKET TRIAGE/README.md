@@ -12,7 +12,7 @@ Choose the first N tickets or all tickets, then select **Run Triage**. Only `tic
 
 The v2 prompt adds a conservative rule for a one-word subject/description with no issue details: classify it as `Other`, use `P3` absent evidence of higher impact, and ask politely for more information. A prompt regression check confirms the rule is present; live model impact remains unverified until tested with a configured Groq key.
 
-JSON structure, category, priority, and reply length are validated in Python. Requests run sequentially through a rolling 60-second RPM limiter. The default interval is 7 seconds and the default RPM budget is 10. TPM and RPM 429 responses are distinguished using response headers and provider messages; retries respect `Retry-After` and use bounded backoff. Completion output is capped at 300 tokens to reduce unnecessary usage. Invalid/empty model responses are marked failed instead of creating a fallback classification. Successful tickets remain cached in Streamlit session state and **Retry Failed Tickets** retries only unsuccessful rows. Replies containing restricted wording are replaced before display.
+JSON structure, category, priority, and reply length are validated in `triage_validation.py` and covered by regression tests. Requests run sequentially through a rolling 60-second RPM limiter. The default interval is 7 seconds and the default RPM budget is 10. TPM and RPM 429 responses are distinguished using response headers and provider messages; retries respect `Retry-After` and use bounded backoff. Completion output is capped at 300 tokens to reduce unnecessary usage. Invalid/empty model responses are marked failed instead of creating a fallback classification. Successful tickets remain cached in Streamlit session state and **Retry Failed Tickets** retries only unsuccessful rows. Replies containing restricted wording are replaced before display.
 
 Optional settings can be added to `.env` or Streamlit secrets:
 
@@ -30,7 +30,7 @@ The Groq Python SDK uses `https://api.groq.com` as its base URL and sends chat r
 
 ## Test results
 
-The local CSV validation, sample-data checks, Pandas ordering, prompt regression, rate-limit tests, and root `.env` loading checks are recorded in [test-log.md](./test-log.md). Live Groq connectivity and a structured chat completion were verified; the full model-quality matrix remains **NOT RUN**. Mocked responses are used only for local UI/rerun tests and are not presented as proof of Groq model quality.
+The automated suite covers project integrity, model-output validation, credential redaction, sample-data checks, Pandas ordering, rate limiting, and Streamlit rerun/retry behavior. See [test-log.md](./test-log.md) for manually recorded checks. GitHub Actions runs the automated suite on pushes and pull requests. Live Groq connectivity and a structured chat completion were verified; the full model-quality matrix remains **NOT RUN**. Mocked responses are used only for local UI/rerun tests and are not presented as proof of Groq model quality.
 
 ## Improvement and re-test
 
