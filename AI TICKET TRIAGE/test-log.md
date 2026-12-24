@@ -43,3 +43,13 @@ The root `.env` key loader was verified locally without printing or transmitting
 | Preserve successful results | A failed ticket does not erase completed classifications. | Automated Streamlit test passed with 10 successful tickets, 1 failed ticket, and accurate status metrics. | PASS |
 | Retry failed tickets only | Successful ticket indexes are excluded from retry processing. | Automated Streamlit test passed: retry increased chat calls by exactly one and restored 11 successes. | PASS |
 | Streamlit rerun deduplication | A rerun renders cached results without issuing another API request. | Automated Streamlit AppTest passed with a mocked Groq client: model and chat call counts stayed at 1 after rerun. | PASS |
+
+
+## Automated GitHub Actions run
+
+- Workflow: [Portfolio checks](https://github.com/sivaraman-tech/github-template-kit__44130453/actions/workflows/tests.yml)
+- Commit tested: `70876865ea241a3826d1b079d411844ee2fed907`
+- Runtime: GitHub Actions, Ubuntu, Python 3.11.
+- Result: **23 automated tests passed** (`Ran 23 tests ... OK`).
+- Coverage includes rate limiting, Streamlit rerun/retry behavior, sample dataset integrity, prompt requirements, deployment documentation, LLM response validation, API-key placeholder rejection, credential redaction, and reply safety checks.
+- This automated run does not make a live Groq API request. Live hosted-app verification still requires the owner to configure `GROQ_API_KEY` in Streamlit Community Cloud and run a real ticket triage.
