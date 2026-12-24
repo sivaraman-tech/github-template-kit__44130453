@@ -170,6 +170,7 @@ class StreamlitRerunTests(unittest.TestCase):
         with patch("groq.Groq", FakeGroq), patch.dict(
             "os.environ",
             {
+                "GROQ_API_KEY": "test-key-not-a-real-secret",
                 "GROQ_REQUEST_INTERVAL_SECONDS": "0",
                 "GROQ_RPM_LIMIT": "12",
                 "GROQ_MAX_RETRIES": "3",
@@ -272,6 +273,7 @@ class StreamlitRerunTests(unittest.TestCase):
         with patch("groq.Groq", FakeGroq), patch.dict(
             "os.environ",
             {
+                "GROQ_API_KEY": "test-key-not-a-real-secret",
                 "GROQ_REQUEST_INTERVAL_SECONDS": "0",
                 "GROQ_RPM_LIMIT": "100",
                 "GROQ_MAX_RETRIES": "0",
