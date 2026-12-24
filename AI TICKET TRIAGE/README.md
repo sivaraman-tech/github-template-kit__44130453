@@ -79,4 +79,12 @@ Alternatively, start with a clean environment and provide `GROQ_API_KEY` as an e
 
 ## Live app link
 
-Not deployed yet. Add the public Streamlit Community Cloud URL after deployment.
+[AI Ticket Triage — Streamlit Community Cloud](https://ai-ticket-triage-siva.streamlit.app/)
+
+If the deployed app reports that `GROQ_API_KEY` is missing or is still a placeholder, configure the key in **Streamlit Community Cloud → App → Settings → Secrets**:
+
+```toml
+GROQ_API_KEY = "your_actual_groq_api_key"
+```
+
+Save the secret, then reboot/redeploy the app. Do not commit the real key. If a real key was ever committed to this repository, revoke it in the Groq console and create a replacement before redeploying.
