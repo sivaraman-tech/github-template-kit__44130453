@@ -79,11 +79,11 @@ Prompt v2 explicitly handles a one-word subject/description with no issue detail
 Run these commands from the repository root in PowerShell:
 
 ```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-Copy-Item "AI TICKET TRIAGE/.env.example" "AI TICKET TRIAGE/.env"
 Set-Location "AI TICKET TRIAGE"
+python -m venv venv
+.\\venv\\Scripts\\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item ".env.example" ".env"
 ```
 
 Edit `.env` and replace `your_groq_api_key_here` with your own Groq API key. `.env.example` is only a template and is not loaded by the app. Then run:
