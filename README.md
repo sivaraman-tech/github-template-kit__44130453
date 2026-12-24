@@ -1,5 +1,7 @@
 # Generative AI Portfolio — Siva Raman
 
+[![Portfolio checks](https://github.com/sivaraman-tech/github-template-kit__44130453/actions/workflows/tests.yml/badge.svg)](https://github.com/sivaraman-tech/github-template-kit__44130453/actions/workflows/tests.yml)
+
 **Siva Raman**  
 B.E. Electronics and Communication Engineering (ECE)  
 Sathyabama Institute of Science and Technology, Chennai  
@@ -13,6 +15,10 @@ I am an ECE student interested in applying software and AI tools to practical en
 - **AI application development:** Prompt design, structured LLM outputs, API integration, output validation
 - **Tools:** Streamlit, Groq API, Pandas, python-dotenv, Git, GitHub
 - **Engineering interests:** Embedded systems, IoT, digital electronics
+
+## Automated checks
+
+GitHub Actions runs the Python test suite on pushes and pull requests. [View workflow and test results](https://github.com/sivaraman-tech/github-template-kit__44130453/actions/workflows/tests.yml).
 
 ## Portfolio contents
 | Requirement | Evidence |
